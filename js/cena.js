@@ -90,7 +90,7 @@ export async function criarCena(canvas) {
     gl_FragColor=vec4(mix(vec3(.97,.99,1.),t.rgb,a),d*uV);}` }));
   const foto = (map, h, top, fx) => { const asp = map.image.width / map.image.height, w = h * asp, g = new T.PlaneGeometry(w, h); g.translate((.5 - fx) * w, top - h / 2, 0); return new T.Mesh(g, fotoMat(map, asp)); };
   let viol; const DEF = [ // altura da foto, topo, foco horizontal
-    { f: [1.74, .85, .575], disco: AM, r: 2.2 }, { f: [1.72, .87, .46], disco: CL, r: 2.2 }, { f: [1.72, .70, .52], disco: TQ, r: 2.2 }, { f: [2.0, .89, .5], disco: AZ, r: 2.2 }, { f: [1.66, .70, .545], disco: NA, r: 2.2 }];
+    { f: [1.74, .87, .54], disco: AM, r: 2.2 }, { f: [1.72, .87, .46], disco: CL, r: 2.2 }, { f: [1.72, .70, .52], disco: TQ, r: 2.2 }, { f: [2.0, .89, .5], disco: AZ, r: 2.2 }, { f: [1.66, .70, .545], disco: NA, r: 2.2 }];
   const est = DEF.map((d, i) => {
     const g = new T.Group(), z = (o, zz, s = 1) => { o.position.z = zz; o.scale.setScalar(s); g.add(o); return o; }, gira = [];
     z(new T.Mesh(new T.CircleGeometry(.95, 72), cor(d.disco)), -.42).renderOrder = 7;

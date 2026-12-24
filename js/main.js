@@ -2,7 +2,9 @@ import Lenis from '../vendor/lenis.mjs';
 import { criarCena } from './cena.js';
 const D = window.AIO, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], B = document.body;
 const calmo = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const lenis = calmo ? null : new Lenis({ lerp: .1, anchors: true }); if (lenis) window.lenis = lenis;
+const lenis = calmo ? null : new Lenis({ lerp: .1, anchors: true, prevent: () => false }); if (lenis) window.lenis = lenis;
+// menu: leva até a parte certa mesmo com a rolagem suave ainda em movimento
+if (lenis) document.addEventListener('click', ev => { const a = ev.target.closest('a[href^="#"]'), alvo = a && a.hash.length > 1 && document.querySelector(a.hash); if (!alvo || ev.metaKey || ev.ctrlKey) return; ev.preventDefault(); history.replaceState(null, '', a.hash); lenis.scrollTo(alvo, { duration: 1.4 }); alvo.setAttribute('tabindex', '-1'); alvo.focus({ preventScroll: true }); });
 
 // ---------- abertura ----------
 const sec = $('#mergulho'), falas = $$('.fala'), cv = $('#gl'); let cena = null, f = 0, ant = 0, vivo = true;
